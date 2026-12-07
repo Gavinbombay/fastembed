@@ -102,6 +102,8 @@ class OnnxCrossEncoderModel(OnnxModel[float]):
     def _rerank_documents(
         self, query: str, documents: Iterable[str], batch_size: int, **kwargs: Any
     ) -> Iterable[float]:
+        if isinstance(documents, str):
+            documents = [documents]
         if not hasattr(self, "model") or self.model is None:
             self.load_onnx_model()
         yield from restore_order(
